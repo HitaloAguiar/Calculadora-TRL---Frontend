@@ -1,0 +1,129 @@
+<div class="resultado-trl-container">
+  <mat-card class="resultado-top">
+    <div class="resultado-header">
+      <div>
+        <h2>Resultado da Avaliação</h2>
+        <p class="muted">Resumo do TRL alcançado e desempenho por nível</p>
+      </div>
+
+      <div class="actions">
+        <button mat-flat-button color="primary" (click)="voltar()">Voltar ao formulário</button>
+      </div>
+    </div>
+  </mat-card>
+
+  <!-- NOVO: card destacando NÍVEL ALCANÇADO + descrição + dicas -->
+  @if (result) {
+    <mat-card class="nivel-card">
+      <div class="nivel-card-header">
+        <div class="nivel-title-row">
+          <mat-icon class="nivel-icon" color="primary">check_circle</mat-icon>
+          <div>
+            <h3 class="nivel-titulo">{{ result.nivelAlcancado }}</h3>
+            <div class="nivel-sub">Nível alcançado</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nivel-card-body">
+        @if (result.descricaoNivelAlcancado) {
+          <div class="nivel-section">
+            <h4 class="section-title">Descrição do nível</h4>
+            <p class="section-text">{{ result.descricaoNivelAlcancado }}</p>
+          </div>
+        } @else {
+          <div class="nivel-section">
+            <h4 class="section-title">Descrição do nível</h4>
+            <p class="section-text muted">Descrição não disponível.</p>
+          </div>
+        }
+
+        @if (result.dicaParaProximoNivel) {
+          <div class="nivel-section">
+            <h4 class="section-title">Dicas para alcançar o próximo nível</h4>
+            <p class="section-text">{{ result.dicaParaProximoNivel }}</p>
+          </div>
+        } @else {
+          <div class="nivel-section">
+            <h4 class="section-title">Dicas para alcançar o próximo nível</h4>
+            <p class="section-text muted">Nenhuma dica disponível.</p>
+          </div>
+        }
+      </div>
+    </mat-card>
+  }
+
+  <!-- Card de desempenho por nível (barras) -->
+  @if (desempenho && desempenho.length) {
+    <mat-card class="desempenho-card">
+      <h3>Desempenho por nível</h3>
+      <div class="blocos-list">
+        @for (b of desempenho; track b.idBlocoPergunta; let i = $index) {
+          <div class="bloco-row">
+            <div class="bloco-title">
+              <strong>{{ b.titulo || ('TRL ' + b.idBlocoPergunta) }}</strong>
+              <div class="small">({{ b.respostasPositivas }} / {{ b.totalPerguntas }})</div>
+            </div>
+
+            <div class="progress-wrap">
+              <mat-progress-bar [value]="b.percentual" [color]="progressColor(b.percentual)"></mat-progress-bar>
+              <div class="percent">{{ b.percentual }}%</div>
+            </div>
+          </div>
+        }
+      </div>
+    </mat-card>
+  }
+
+  <!-- Accordions por bloco com dicas -->
+  <mat-card class="dicas-card">
+    <h3>
+      <mat-icon>lightbulb</mat-icon>
+      Pontos de melhoria
+    </h3>
+
+    @if (dicasPorBloco && dicasPorBloco.length) {
+      <mat-accordion multi>
+        @for (bloco of dicasPorBloco; track bloco.id; let bi = $index) {
+          <mat-expansion-panel [expanded]="bloco.itens && bloco.itens.length > 0">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                {{ bloco.titulo || ('TRL ' + bloco.id) }}
+              </mat-panel-title>
+              @if (bloco.itens && bloco.itens.length) {
+                <mat-panel-description>
+                  ({{ bloco.itens.length }} ponto(s) de melhoria)
+                </mat-panel-description>
+              }
+            </mat-expansion-panel-header>
+
+            @if (bloco.itens && bloco.itens.length) {
+              <mat-list>
+                @for (item of bloco.itens; track item; let ii = $index) {
+                  <mat-list-item>
+                    <mat-icon matListIcon>lightbulb</mat-icon>
+                    <div matLine>{{ item }}</div>
+                  </mat-list-item>
+                }
+              </mat-list>
+            } @else {
+              <div class="muted">Nenhum ponto de melhoria para este nível.</div>
+            }
+          </mat-expansion-panel>
+        }
+      </mat-accordion>
+    } @else {
+      <div class="muted">Nenhuma dica disponível.</div>
+    }
+  </mat-card>
+
+  @if (error) {
+    <mat-card class="error-card">
+      <div class="error-text">{{ error }}</div>
+    </mat-card>
+  }
+
+  @if (loading) {
+    <mat-card class="loading-card"><mat-progress-bar mode="indeterminate"></mat-progress-bar></mat-card>
+  }
+</div>

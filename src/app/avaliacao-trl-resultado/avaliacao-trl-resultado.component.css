@@ -1,0 +1,120 @@
+.resultado-trl-container {
+  max-width: 980px;
+  margin: 18px auto;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resultado-top {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.resultado-header {
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.muted { color: #666; margin: 0; }
+
+.nivel-box {
+  display:flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.metrics { text-align: right; font-size: 0.95rem; color: #333; }
+
+.actions { margin-top: 10px; display:flex; gap:10px; justify-content:flex-end; }
+
+.desempenho-card, .dicas-card { padding: 12px; }
+
+.blocos-list { display:flex; flex-direction:column; gap:12px; }
+
+.bloco-row { display:flex; gap:12px; align-items:center; justify-content:space-between; }
+.bloco-title { min-width: 220px; }
+.small { font-size: 0.85rem; color: #666; }
+
+.progress-wrap { flex:1 1 auto; display:flex; align-items:center; gap:12px; }
+.percent { width: 56px; text-align:right; font-weight:600; }
+
+.dicas-card mat-list-item { align-items:flex-start; gap: 12px; }
+.error-card { padding: 12px; background: #ffebee; color: #b00020; }
+.loading-card { padding: 0; }
+
+@media (max-width:720px) {
+  .resultado-header { flex-direction: column; align-items: flex-start; }
+  .nivel-box { align-items: flex-start; }
+  .bloco-title { min-width: 140px; }
+  .percent { width: 44px; }
+}
+
+/* Nivel card (novo) */
+.nivel-card {
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.nivel-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.nivel-title-row {
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.nivel-icon {
+  font-size: 36px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.03);
+  border-radius: 50%;
+  padding: 6px;
+}
+
+.nivel-titulo {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.nivel-sub {
+  font-size: 0.85rem;
+  color: #6b7280; /* tom cinza */
+  margin-top: 2px;
+}
+
+/* corpo do card com seções separadas */
+.nivel-card-body { display:flex; flex-direction:column; gap: 14px; margin-top:8px; }
+
+.nivel-section { padding: 8px 0; border-top: 1px solid rgba(0,0,0,0.04); }
+.nivel-section:first-of-type { border-top: none; padding-top: 0; }
+
+.section-title { font-size: 0.95rem; margin: 0 0 6px 0; color: rgba(0,0,0,0.85); }
+.section-text { margin: 0; color: rgba(0,0,0,0.8); line-height: 1.4; }
+
+/* manter consistência visual com outros cards */
+.desempenho-card, .dicas-card, .nivel-card { background: #fff; box-shadow: 0 1px 0 rgba(16,24,40,0.04); border-radius: 8px; }
+
+/* tweaks responsivos */
+@media (max-width: 720px) {
+  .nivel-title-row { gap: 10px; }
+  .nivel-icon { font-size: 30px; width: 40px; height: 40px; }
+  .nivel-titulo { font-size: 1rem; }
+  .section-text { font-size: 0.95rem; }
+}

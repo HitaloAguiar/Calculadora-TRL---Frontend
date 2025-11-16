@@ -1,0 +1,74 @@
+<div class="avaliacao-trl-mat">
+  <div class="header-row">
+    <h1>Avaliação TRL</h1>
+    <p class="sub">Responda todas as perguntas abaixo.</p>
+  </div>
+
+  <mat-card class="config-card">
+    <div class="config-grid">
+      <div class="status-block">
+        @if (carregando) {
+          <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+          <div class="loading-text">Carregando perguntas...</div>
+        } @else {
+          <div class="counts">{{ contarRespondidas() }} / {{ totalPerguntas() }} respondidas</div>
+        }
+
+        @if (erro) {
+          <div class="error">{{ erro }}</div>
+        }
+
+        @if (mensagemSucesso) {
+          <div class="success">{{ mensagemSucesso }}</div>
+        }
+      </div>
+      <button mat-stroked-button (click)="resetAnswers()" [disabled]="carregando">Resetar Respostas</button>
+    </div>
+  </mat-card>
+
+  @if (flatQuestions.length === 0 && !carregando) {
+    <mat-card>
+      <mat-card-content>Nenhuma pergunta disponível.</mat-card-content>
+    </mat-card>
+  }
+
+  @if (flatQuestions.length > 0) {
+    <mat-card class="perguntas-card" [formGroup]="form">
+      <div formArrayName="questions" class="perguntas-list">
+        @for (q of flatQuestions; track q.idPergunta; let i = $index) {
+          <mat-card class="pergunta-card">
+            <mat-card-content class="pergunta-row">
+              <div class="pergunta-text">
+                <div class="pergunta-index">#{{ i + 1 }}</div>
+                <div class="pergunta-desc">
+                  {{ q.descricao }}
+                </div>
+                <button mat-icon-button class="explain-btn" aria-label="Explicação" (click)="openExplanation(i)">
+                  <mat-icon>info_outline</mat-icon>
+                </button>
+              </div>
+
+              <div class="pergunta-controls">
+                <!-- use [formControlName]="i" para bind com o FormArray -->
+                <mat-radio-group [formControlName]="i" aria-label="Resposta">
+                  <mat-radio-button class="radio" [value]="1">Sim</mat-radio-button>
+                  <mat-radio-button class="radio" [value]="0">Não</mat-radio-button>
+                </mat-radio-group>
+              </div>
+            </mat-card-content>
+
+            @if (questionControl(i).touched && questionControl(i).invalid) {
+              <div class="field-error">Responda essa pergunta.</div>
+            }
+          </mat-card>
+        }
+      </div>
+
+      <div class="acoes-row">
+        <button mat-raised-button color="primary" (click)="enviarAvaliacao()" [disabled]="!todasRespondidas() || carregando">
+          Enviar avaliação
+        </button>
+      </div>
+    </mat-card>
+  }
+</div>
