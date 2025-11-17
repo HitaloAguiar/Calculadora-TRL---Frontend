@@ -8,7 +8,7 @@ import { AvaliacaoTrl } from "../models/avaliacao_trl";
 @Injectable({ providedIn: 'root' })
 export class AvaliacaoTrlService {
 
-  private baseURL: string = 'http://localhost:8080';
+  private baseURL: string = 'https://calculadora-trl-backend-production.up.railway.app';
 
   constructor(private http: HttpClient) { }
 
